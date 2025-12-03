@@ -9,9 +9,11 @@ This repository should be configured to protect the `main` branch. Only reposito
 
 ## Current Protection Rules
 
-- ✅ Direct pushes to `main` are restricted to repository owners
-- ✅ All changes must go through Pull Requests
-- ✅ Pull Requests require review before merging
+- ✅ Pull requests require at least 1 approval before merging
+- ✅ Stale PR approvals are dismissed when new commits are pushed
+- ✅ Conversation resolution is required before merging
+- ✅ Force pushes and branch deletion are disabled
+- ⚠️ **Note**: For personal repositories, "Restrict who can push" must be configured manually via web interface to restrict direct pushes to owners only
 
 ## How to Configure (Repository Owner)
 
