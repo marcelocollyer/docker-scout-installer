@@ -1,6 +1,11 @@
 # Branch Protection Configuration
 
-This repository is configured to protect the `main` branch. Only repository owners can push directly to `main`. All other contributors must submit changes via Pull Requests.
+This repository should be configured to protect the `main` branch. Only repository owners can push directly to `main`. All other contributors must submit changes via Pull Requests.
+
+**Note**: Branch protection for private repositories requires a GitHub Pro, Team, or Enterprise account. For free accounts, you can either:
+- Make the repository public (if appropriate)
+- Upgrade to GitHub Pro
+- Use manual enforcement (rely on team discipline and code review practices)
 
 ## Current Protection Rules
 
@@ -55,6 +60,8 @@ This script will:
 - Check if GitHub CLI is installed
 - Verify authentication
 - Configure all branch protection rules automatically
+
+**Important**: If you get a 403 error, it means your repository is private and you need a GitHub Pro account. For free accounts, you'll need to configure branch protection manually via the web interface (see below) or make the repository public.
 
 ## Manual Setup: Using GitHub CLI
 
