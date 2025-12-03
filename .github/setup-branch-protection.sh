@@ -36,11 +36,13 @@ fi
 echo "Setting up branch protection rules..."
 
 # Create a temporary JSON file for the protection rules
+# Note: For personal repositories, enforce_admins must be false to allow owner to push directly
+# The "Restrict who can push" setting must be configured manually via web interface
 TEMP_JSON=$(mktemp)
 cat > "$TEMP_JSON" <<EOF
 {
   "required_status_checks": null,
-  "enforce_admins": true,
+  "enforce_admins": false,
   "required_pull_request_reviews": {
     "required_approving_review_count": 1,
     "dismiss_stale_reviews": true,
