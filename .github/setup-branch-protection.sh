@@ -35,16 +35,31 @@ fi
 # Configure branch protection
 echo "Setting up branch protection rules..."
 
+# Create a temporary JSON file for the protection rules
+TEMP_JSON=$(mktemp)
+cat > "$TEMP_JSON" <<EOF
+{
+  "required_status_checks": null,
+  "enforce_admins": true,
+  "required_pull_request_reviews": {
+    "required_approving_review_count": 1,
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": false
+  },
+  "restrictions": null,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "block_creations": false,
+  "required_conversation_resolution": true
+}
+EOF
+
 gh api repos/${REPO_OWNER}/${REPO_NAME}/branches/${BRANCH}/protection \
   --method PUT \
-  --field required_status_checks=null \
-  --field enforce_admins=true \
-  --field required_pull_request_reviews='{"required_approving_review_count":1,"dismiss_stale_reviews":true,"require_code_owner_reviews":false}' \
-  --field restrictions=null \
-  --field allow_force_pushes=false \
-  --field allow_deletions=false \
-  --field block_creations=false \
-  --field required_conversation_resolution=true
+  --input "$TEMP_JSON"
+
+# Clean up
+rm -f "$TEMP_JSON"
 
 echo ""
 echo "✅ Branch protection configured successfully!"
